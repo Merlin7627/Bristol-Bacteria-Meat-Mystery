@@ -49,3 +49,6 @@ On the same website, I used **BioNJ** with the protein alignment and downloaded 
 To see the counts used in the report, open [archive/outlet_counts.csv](archive/outlet_counts.csv). The five groups should contain **17, 17, 22, 22 and 22 isolates**. All 17 isolates in group 1 came from two outlets (nine from outlet 01 and eight from outlet 02). Its representative matched *Staphylococcus aureus*. This made those outlets the first ones I would investigate. The sequence alone cannot tell us which food caused the illness.
 
 When you run `Rscript scripts/03_cluster_sequences.R`, the script creates the `results/` folder and writes a new copy of the counts to `results/outlet_counts.csv`. The figures used in my report are in `figures/`.
+
+## AI use
+I used OpenAI Codex to help organise my GitHub repository after I had difficulty uploading the sequence files through the website. Codex moved the eight outlet folders into sequences_by_outlet and checked that all 100 FASTA files were present.
