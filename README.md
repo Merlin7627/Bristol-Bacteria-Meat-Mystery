@@ -36,7 +36,7 @@ I picked the sequence with the smallest average DNA distance to the others in it
 ## Web steps in the assignment
 
 Step 5: identify the proteins and choose references.
-I pasted each record from `translated.fas` into BLASTP and searched the **nr** database. All five matched the RNA polymerase beta subunit (RpoB). For each group I checked coverage, identity, E-value and species names, then downloaded four close matches using **FASTA (complete sequence)**. I kept genus names for records marked *MULTISPECIES*. The selected records are in `inputs/references/`, and the main hits are in `archive/blastp_summary.tsv`. [NCBI BLASTP](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins)
+I pasted each record from `translated.fas` into BLASTP and searched the **nr** database. All five matched the RNA polymerase beta subunit (RpoB). For each group I checked coverage, identity, E-value and species names, then downloaded four close matches using **FASTA (complete sequence)**. I kept genus names for records marked *MULTISPECIES*. The selected records are in `inputs/references/`. [NCBI BLASTP](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins)
 
 Step 6: align the proteins.
 I chose *E. coli* K-12 RpoB (P0A8V2) as the outgroup because it is the same protein from a bacterium outside the five study groups. On Phylogeny.fr, I aligned the five sample proteins, 20 references and one outgroup using **MUSCLE**.
