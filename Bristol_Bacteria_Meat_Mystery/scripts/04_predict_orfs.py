@@ -2,16 +2,13 @@ from Bio.SeqRecord import SeqRecord
 from Bio.Seq import Seq
 from Bio import SeqIO
 
-# Load sequences from a FASTA file
 sequences = list(SeqIO.parse(
     "representative_sequences.fasta",
     "fasta"
 ))
 
-# Print number of sequences
 print("Number of sequences:", len(sequences))
 
-# Print the first sequence ID
 print(sequences[0].id)
 
 
@@ -20,7 +17,6 @@ aa_sequences = []   # List to store output amino-acid SeqRecord objects
 for record in sequences:
     dna_seq = record.seq   # Nucleotide sequence from the FASTA record
     best_orf = ""          # Will store the longest ORF found across all frames
-    # Will store which frame (0,1,2) contains the longest ORF
     best_frame = None
 
     # Translate sequence in all three forward reading frames
@@ -28,8 +24,6 @@ for record in sequences:
         # Translate starting at this frame; keep stop codons (to_stop=False)
         protein = dna_seq[frame:].translate(to_stop=False)
 
-        # Split translation into fragments separated by stop codons ("*")
-        # Each fragment is a potential ORF (no internal stops)
         fragments = str(protein).split("*")
 
         # Find the longest continuous amino-acid stretch (longest ORF) in this frame
@@ -43,8 +37,6 @@ for record in sequences:
     # Convert the longest ORF string back into a Seq object
     best_protein = Seq(best_orf)
 
-    # Extract species name (Latin binomial) from the FASTA description
-    # Assumes format: >ID Genus species ...
     start = record.description.find("[organism=") + len("[organism=")
     end = record.description.find("]", start)
     latin_name = record.description[start:end].replace(" ", "_")
@@ -56,12 +48,10 @@ for record in sequences:
         name=latin_name,
         description=record.description,
         annotations={
-            "type": "longest ORF",
-            "frame": best_frame
+            "type": "longest ORF", "frame": best_frame
         }
     )
 
     aa_sequences.append(aa_record)
 
-# Write all translated longest-ORF sequences to a FASTA file
 SeqIO.write(aa_sequences, "translated.fas", "fasta")
