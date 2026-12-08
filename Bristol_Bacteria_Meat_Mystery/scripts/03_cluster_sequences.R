@@ -127,10 +127,8 @@ p2 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
 
 table(pcoa_df$Outlet, pcoa_df$Clusters)
 
-# Convert JC69 distances to a matrix
 jc_matrix <- as.matrix(jc_dist)
 
-# Select one representative sequence per cluster
 representative_ids <- character(optimal_k)
 
 for (i in seq_len(optimal_k)) {
@@ -146,17 +144,14 @@ data.frame(
   Representative = representative_ids
 )
 
-# Extract the five representative DNA sequences
 combined <- readLines("all_sequences.fasta")
 sequences <- combined[seq(2, length(combined), 2)]
 names(sequences) <- sub("^>", "", combined[seq(1, length(combined), 2)])
 stopifnot(all(representative_ids %in% names(sequences)))
 representative_sequences <- sequences[representative_ids]
 
-# Check sequence IDs and lengths
 nchar(representative_sequences)
 
-# Write representative sequences to a FASTA file
 records <- paste0(">", representative_ids, "\n", representative_sequences)
 
 writeLines(
